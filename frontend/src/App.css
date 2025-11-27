@@ -1,0 +1,761 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 0, 0.03) 2px, rgba(0, 255, 0, 0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 255, 0, 0.03) 2px, rgba(0, 255, 0, 0.03) 4px);
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 200, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header - Pixel Game Style */
+.header {
+  background: #1a1a1a;
+  border-bottom: 4px solid #00ff00;
+  box-shadow: 
+    0 4px 0 #00cc00,
+    0 8px 0 #009900,
+    inset 0 2px 0 rgba(0, 255, 0, 0.2);
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 10px,
+    rgba(0, 255, 0, 0.3) 10px,
+    rgba(0, 255, 0, 0.3) 20px
+  );
+}
+
+.title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.8rem;
+  font-weight: normal;
+  color: #00ff00;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-shadow: 
+    2px 2px 0 #008800,
+    4px 4px 0 #000000;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.title-icon {
+  font-size: 2rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.subtitle {
+  text-align: center;
+  color: #00cc00;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  padding: 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card - Pixel Style */
+.card {
+  background: #1a1a1a;
+  border: 4px solid #00ff00;
+  border-radius: 0;
+  padding: 2.5rem;
+  box-shadow: 
+    8px 8px 0 #008800,
+    inset 0 0 20px rgba(0, 255, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid #00cc00;
+  pointer-events: none;
+}
+
+.card-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: #00ff00;
+  margin-bottom: 2rem;
+  text-align: center;
+  text-shadow: 
+    2px 2px 0 #008800,
+    4px 4px 0 #000000;
+  letter-spacing: 1px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  display: block;
+  font-family: 'VT323', monospace;
+  font-weight: normal;
+  color: #00ff00;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.required {
+  color: #ff4444;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 3px solid #00ff00;
+  border-radius: 0;
+  font-size: 1rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  transition: all 0.2s ease;
+  background: #0a0a0a;
+  color: #00ff00;
+  box-shadow: 
+    inset 4px 4px 0 rgba(0, 255, 0, 0.1),
+    4px 4px 0 #008800;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #00ccff;
+  box-shadow: 
+    inset 4px 4px 0 rgba(0, 204, 255, 0.2),
+    4px 4px 0 #0088cc,
+    0 0 10px rgba(0, 204, 255, 0.3);
+  color: #00ccff;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: 'VT323', monospace;
+}
+
+.input:disabled,
+.textarea:disabled {
+  background: #0f0f0f;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #008800;
+  opacity: 0.6;
+}
+
+/* Buttons - Pixel Style */
+.btn {
+  padding: 1rem 1.5rem;
+  border: 3px solid;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: normal;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  box-shadow: 4px 4px 0;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0;
+}
+
+.btn-primary {
+  background: #00ff00;
+  color: #000000;
+  border-color: #00ff00;
+  box-shadow: 4px 4px 0 #008800;
+  width: 100%;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #00cc00;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #008800;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 4px 4px 0 #008800;
+}
+
+.btn-secondary {
+  background: #ff8800;
+  color: #000000;
+  border-color: #ff8800;
+  box-shadow: 4px 4px 0 #cc6600;
+}
+
+.btn-secondary:hover {
+  background: #ff6600;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #cc6600;
+}
+
+.btn-outline {
+  background: #0a0a0a;
+  color: #00ff00;
+  border-color: #00ff00;
+  box-shadow: 4px 4px 0 #008800;
+}
+
+.btn-outline:hover {
+  background: #1a1a1a;
+  color: #00ccff;
+  border-color: #00ccff;
+  box-shadow: 4px 4px 0 #0088cc;
+}
+
+/* Spinner - Pixel Style */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  border-top-color: #000000;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Message - Pixel Style */
+.error-message {
+  background: #1a0000;
+  color: #ff4444;
+  padding: 1rem;
+  border: 3px solid #ff4444;
+  margin-bottom: 1rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  box-shadow: 4px 4px 0 #cc0000;
+  position: relative;
+}
+
+.error-message::before {
+  content: '⚠';
+  margin-right: 0.5rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+}
+
+/* Plan Container - Pixel Style */
+.plan-container {
+  background: #1a1a1a;
+  border: 4px solid #00ff00;
+  padding: 2rem;
+  box-shadow: 
+    8px 8px 0 #008800,
+    inset 0 0 20px rgba(0, 255, 0, 0.1);
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.plan-container::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid #00cc00;
+  pointer-events: none;
+}
+
+.plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #00ff00;
+}
+
+.plan-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: #00ff00;
+  flex: 1;
+  text-shadow: 
+    2px 2px 0 #008800,
+    4px 4px 0 #000000;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.plan-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.plan-content {
+  margin-top: 1.5rem;
+}
+
+.plan-display {
+  background: #0a0a0a;
+  border: 3px solid #00ff00;
+  border-radius: 0;
+  padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: inset 4px 4px 0 rgba(0, 255, 0, 0.1);
+}
+
+.plan-document {
+  padding: 2.5rem;
+  color: #00ff00;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  min-height: 200px;
+}
+
+.loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: #00ff00;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  gap: 1rem;
+}
+
+.loading-placeholder .spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid rgba(0, 255, 0, 0.3);
+  border-top-color: #00ff00;
+}
+
+.error-boundary {
+  padding: 2rem;
+  text-align: center;
+  color: #ff4444;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  background: #1a0000;
+  border: 3px solid #ff4444;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #cc0000;
+}
+
+.error-boundary h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #ff4444;
+}
+
+.error-boundary p {
+  margin-bottom: 1rem;
+  color: #ff8888;
+}
+
+.error-boundary details {
+  text-align: left;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #0a0000;
+  border: 2px solid #ff4444;
+}
+
+.error-boundary summary {
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.error-boundary pre {
+  color: #ff8888;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Markdown Content Styling */
+.markdown-content {
+  color: #00ff00;
+}
+
+.markdown-content h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: #00ff00;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  text-shadow: 
+    2px 2px 0 #008800,
+    4px 4px 0 #000000;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  border-bottom: 3px solid #00ff00;
+  padding-bottom: 0.5rem;
+}
+
+.markdown-content h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  color: #00ccff;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  text-shadow: 
+    2px 2px 0 #0088cc,
+    4px 4px 0 #000000;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.markdown-content h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+  color: #ff8800;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 
+    1px 1px 0 #cc6600,
+    2px 2px 0 #000000;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+.markdown-content h4 {
+  font-family: 'VT323', monospace;
+  font-size: 1.4rem;
+  color: #ffcc00;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.markdown-content p {
+  margin-bottom: 1rem;
+  text-align: justify;
+  color: #00ff00;
+  line-height: 1.8;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+  color: #00ff00;
+}
+
+.markdown-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.markdown-content ul li::marker {
+  color: #00ccff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+}
+
+.markdown-content ol li::marker {
+  color: #00ccff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+}
+
+.markdown-content strong {
+  color: #00ccff;
+  font-weight: normal;
+  text-shadow: 1px 1px 0 #0088cc;
+}
+
+.markdown-content em {
+  color: #ffcc00;
+  font-style: normal;
+}
+
+.markdown-content code {
+  background: #000000;
+  border: 2px solid #00ff00;
+  padding: 0.2rem 0.4rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: #00ff00;
+  box-shadow: 2px 2px 0 #008800;
+}
+
+.markdown-content pre {
+  background: #000000;
+  border: 3px solid #00ff00;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  box-shadow: 4px 4px 0 #008800;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #00ff00;
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-bottom: 1rem;
+  color: #00cc00;
+  font-style: italic;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  border: 3px solid #00ff00;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 2px solid #00ff00;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: #008800;
+  color: #000000;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 3px solid #00ff00;
+  margin: 2rem 0;
+  box-shadow: 0 2px 0 #008800;
+}
+
+.plan-editor {
+  width: 100%;
+  min-height: 500px;
+  padding: 1.5rem;
+  border: 3px solid #00ff00;
+  border-radius: 0;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  resize: vertical;
+  background: #0a0a0a;
+  color: #00ff00;
+  box-shadow: inset 4px 4px 0 rgba(0, 255, 0, 0.1);
+}
+
+.plan-editor:focus {
+  outline: none;
+  border-color: #00ccff;
+  box-shadow: 
+    inset 4px 4px 0 rgba(0, 204, 255, 0.2),
+    0 0 10px rgba(0, 204, 255, 0.3);
+  color: #00ccff;
+}
+
+/* Footer - Pixel Style */
+.footer {
+  background: #1a1a1a;
+  border-top: 4px solid #00ff00;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  text-align: center;
+  color: #00ff00;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: 
+    0 -4px 0 #00cc00,
+    0 -8px 0 #009900;
+}
+
+/* Scrollbar - Pixel Style */
+.plan-display::-webkit-scrollbar {
+  width: 12px;
+}
+
+.plan-display::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 2px solid #00ff00;
+}
+
+.plan-display::-webkit-scrollbar-thumb {
+  background: #00ff00;
+  border: 2px solid #008800;
+  box-shadow: inset 2px 2px 0 #00cc00;
+}
+
+.plan-display::-webkit-scrollbar-thumb:hover {
+  background: #00ccff;
+  border-color: #0088cc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .plan-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .plan-actions {
+    width: 100%;
+  }
+
+  .plan-actions .btn {
+    flex: 1;
+    font-size: 1.2rem;
+  }
+
+  .plan-title {
+    font-size: 0.9rem;
+  }
+
+  .markdown-content h1 {
+    font-size: 1.2rem;
+  }
+
+  .markdown-content h2 {
+    font-size: 1rem;
+  }
+
+  .markdown-content h3 {
+    font-size: 0.8rem;
+  }
+}
+
+/* Pixel Art Decoration */
+.card::after {
+  content: '█';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #00ff00;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  opacity: 0.3;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 0.3; }
+  51%, 100% { opacity: 0; }
+}
